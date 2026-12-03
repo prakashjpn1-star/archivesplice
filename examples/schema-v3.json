@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "id": "kochi-v3",
+  "kinds": {
+    "map": {
+      "fields": {
+        "title": {
+          "type": "TEXT",
+          "required": true
+        },
+        "width_mm": {
+          "type": "RATIONAL",
+          "required": true
+        }
+      },
+      "reference_roles": {
+        "catalogue": [
+          "description"
+        ]
+      }
+    },
+    "description": {
+      "fields": {
+        "caption": {
+          "type": "TEXT",
+          "required": true
+        }
+      },
+      "reference_roles": {
+        "related_map": [
+          "map"
+        ]
+      }
+    },
+    "index": {
+      "fields": {},
+      "reference_roles": {}
+    }
+  }
+}

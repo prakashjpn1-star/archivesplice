@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "id": "kochi-v2",
+  "kinds": {
+    "map": {
+      "fields": {
+        "title": {
+          "type": "TEXT",
+          "required": true
+        },
+        "old_shelf": {
+          "type": "TEXT",
+          "required": true
+        },
+        "width_cm": {
+          "type": "INTEGER",
+          "required": true
+        }
+      },
+      "reference_roles": {
+        "catalogue": [
+          "description"
+        ]
+      }
+    },
+    "description": {
+      "fields": {
+        "caption": {
+          "type": "TEXT",
+          "required": true
+        }
+      },
+      "reference_roles": {
+        "related_map": [
+          "map"
+        ]
+      }
+    },
+    "index": {
+      "fields": {},
+      "reference_roles": {}
+    }
+  }
+}

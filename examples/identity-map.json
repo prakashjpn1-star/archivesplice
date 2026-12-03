@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "entries": [
+    {
+      "source_id": "notice-01",
+      "operation_id": "split-notice",
+      "output_role": "description",
+      "destination_id": "split:2f2ceb8551d342d405a54622ba85c0ba68161874f321e212acb54b2794e38eae"
+    },
+    {
+      "source_id": "notice-01",
+      "operation_id": "split-notice",
+      "output_role": "index",
+      "destination_id": "split:ad26707c4de43fe2ee97099688e130a9447f97cdd3b6a9fa884a973515ece8d5"
+    }
+  ]
+}

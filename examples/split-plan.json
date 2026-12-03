@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "source_schema_id": "kochi-v1",
+  "target_schema_id": "kochi-v2",
+  "plan_id": "r1-r2",
+  "staging_limit_bytes": "33554432",
+  "residual_limit_bytes": "4096",
+  "operations": [
+    {
+      "id": "split-notice",
+      "op": "SPLIT",
+      "source_kind": "notice",
+      "outputs": [
+        {
+          "role": "description",
+          "kind": "description",
+          "fields": [
+            "caption"
+          ],
+          "reference_roles": [
+            "related_map"
+          ],
+          "copy_blobs": true
+        },
+        {
+          "role": "index",
+          "kind": "index",
+          "fields": [],
+          "reference_roles": [],
+          "copy_blobs": false
+        }
+      ],
+      "routes": [
+        {
+          "from_kind": "map",
+          "reference_role": "catalogue",
+          "split_output_role": "description"
+        }
+      ],
+      "inverse": {
+        "merge_roles": [
+          "description",
+          "index"
+        ],
+        "source_id_from_identity_map": true
+      }
+    }
+  ]
+}

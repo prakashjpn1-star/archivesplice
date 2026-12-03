@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "archive-schema",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+    },
+    "kinds": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "fields": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "enum": [
+                    "TEXT",
+                    "INTEGER",
+                    "RATIONAL",
+                    "BOOLEAN",
+                    "BLOB",
+                    "REFERENCE"
+                  ]
+                },
+                "required": {
+                  "type": "boolean"
+                },
+                "target_kinds": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+                  },
+                  "maxItems": 100
+                }
+              },
+              "required": [
+                "type",
+                "required"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "reference_roles": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+              },
+              "maxItems": 100
+            }
+          }
+        },
+        "required": [
+          "fields",
+          "reference_roles"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "id",
+    "kinds"
+  ],
+  "additionalProperties": false
+}

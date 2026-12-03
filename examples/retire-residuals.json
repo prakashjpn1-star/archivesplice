@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "entries": [
+    {
+      "operation_id": "retire-shelf",
+      "source_id": "map-01",
+      "field": "old_shelf",
+      "source_type": "TEXT",
+      "reason": "RETIRED",
+      "value": "Shelf C"
+    }
+  ]
+}

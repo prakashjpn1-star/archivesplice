@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "residuals",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "operation_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+          },
+          "source_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+          },
+          "field": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+          },
+          "source_type": {
+            "enum": [
+              "TEXT",
+              "INTEGER",
+              "RATIONAL",
+              "BOOLEAN"
+            ]
+          },
+          "reason": {
+            "enum": [
+              "RETIRED",
+              "REPRESENTATION_LOST"
+            ]
+          },
+          "value": {}
+        },
+        "required": [
+          "operation_id",
+          "source_id",
+          "field",
+          "source_type",
+          "reason",
+          "value"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 100000
+    }
+  },
+  "required": [
+    "schema_version",
+    "entries"
+  ],
+  "additionalProperties": false
+}

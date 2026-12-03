@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "source_schema_id": "kochi-v2",
+  "target_schema_id": "kochi-v3",
+  "plan_id": "r2-r3",
+  "staging_limit_bytes": "33554432",
+  "residual_limit_bytes": "4096",
+  "operations": [
+    {
+      "id": "convert-width",
+      "op": "CONVERT_UNIT",
+      "kind": "map",
+      "field": "width_cm",
+      "factor": {
+        "numerator": "10",
+        "denominator": "1"
+      },
+      "inverse_factor": {
+        "numerator": "1",
+        "denominator": "10"
+      },
+      "source_type": "INTEGER",
+      "destination_type": "RATIONAL",
+      "residual_policy": "FORBIDDEN"
+    },
+    {
+      "id": "rename-width",
+      "op": "RENAME_FIELD",
+      "kind": "map",
+      "from_field": "width_cm",
+      "to_field": "width_mm",
+      "inverse": {
+        "from_field": "width_mm",
+        "to_field": "width_cm"
+      }
+    },
+    {
+      "id": "retire-shelf",
+      "op": "RETIRE_FIELD",
+      "kind": "map",
+      "field": "old_shelf",
+      "source_type": "TEXT",
+      "inverse": {
+        "restore_from_typed_residual": true
+      }
+    }
+  ]
+}
